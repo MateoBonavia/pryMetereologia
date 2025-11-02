@@ -28,20 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            TreeNode treeNode1 = new TreeNode("Capital");
-            TreeNode treeNode2 = new TreeNode("Carlos Paz");
-            TreeNode treeNode3 = new TreeNode("San Francisco");
-            TreeNode treeNode4 = new TreeNode("Rio Cuarto");
-            TreeNode treeNode5 = new TreeNode("Córdoba", new TreeNode[] { treeNode1, treeNode2, treeNode3, treeNode4 });
-            TreeNode treeNode6 = new TreeNode("Capital");
-            TreeNode treeNode7 = new TreeNode("Monteros");
-            TreeNode treeNode8 = new TreeNode("Aguilares");
-            TreeNode treeNode9 = new TreeNode("Tafí del Valle");
-            TreeNode treeNode10 = new TreeNode("Tucumán", new TreeNode[] { treeNode6, treeNode7, treeNode8, treeNode9 });
-            TreeNode treeNode11 = new TreeNode("Salta");
-            TreeNode treeNode12 = new TreeNode("La Pampa");
-            TreeNode treeNode13 = new TreeNode("Mendoza");
-            TreeNode treeNode14 = new TreeNode("PROVINCIAS", new TreeNode[] { treeNode5, treeNode10, treeNode11, treeNode12, treeNode13 });
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
@@ -52,8 +38,8 @@
             dgvTemp = new ReaLTaiizor.Controls.PoisonDataGridView();
             minima = new DataGridViewTextBoxColumn();
             maxima = new DataGridViewTextBoxColumn();
-            stsSeleccionado = new ReaLTaiizor.Controls.ForeverStatusBar();
             lblDate = new ReaLTaiizor.Controls.FoxLabel();
+            stsSeleccionado = new ReaLTaiizor.Controls.CrownStatusStrip();
             ((System.ComponentModel.ISupportInitialize)dgvTemp).BeginInit();
             SuspendLayout();
             // 
@@ -86,37 +72,9 @@
             trvProvincias.LineColor = Color.FromArgb(25, 27, 29);
             trvProvincias.Location = new Point(12, 97);
             trvProvincias.Name = "trvProvincias";
-            treeNode1.Name = "capitalCordoba";
-            treeNode1.Text = "Capital";
-            treeNode2.Name = "carlosPaz";
-            treeNode2.Text = "Carlos Paz";
-            treeNode3.Name = "sanFrancisco";
-            treeNode3.Text = "San Francisco";
-            treeNode4.Name = "rioCuarto";
-            treeNode4.Text = "Rio Cuarto";
-            treeNode5.Name = "cordoba";
-            treeNode5.Text = "Córdoba";
-            treeNode6.Name = "capitalTucuman";
-            treeNode6.Text = "Capital";
-            treeNode7.Name = "monteros";
-            treeNode7.Text = "Monteros";
-            treeNode8.Name = "aguilares";
-            treeNode8.Text = "Aguilares";
-            treeNode9.Name = "tafiDelValle";
-            treeNode9.Text = "Tafí del Valle";
-            treeNode10.Name = "tucuman";
-            treeNode10.Text = "Tucumán";
-            treeNode11.Name = "salta";
-            treeNode11.Text = "Salta";
-            treeNode12.Name = "laPampa";
-            treeNode12.Text = "La Pampa";
-            treeNode13.Name = "mendoza";
-            treeNode13.Text = "Mendoza";
-            treeNode14.Name = "provincias";
-            treeNode14.Text = "PROVINCIAS";
-            trvProvincias.Nodes.AddRange(new TreeNode[] { treeNode14 });
             trvProvincias.Size = new Size(221, 244);
             trvProvincias.TabIndex = 21;
+            trvProvincias.AfterSelect += trvProvincias_AfterSelect_1;
             // 
             // lblTemperaturas
             // 
@@ -188,23 +146,6 @@
             maxima.Name = "maxima";
             maxima.Width = 120;
             // 
-            // stsSeleccionado
-            // 
-            stsSeleccionado.BaseColor = Color.FromArgb(45, 47, 49);
-            stsSeleccionado.Dock = DockStyle.Bottom;
-            stsSeleccionado.Font = new Font("Segoe UI", 8F);
-            stsSeleccionado.ForeColor = Color.White;
-            stsSeleccionado.Location = new Point(0, 436);
-            stsSeleccionado.Name = "stsSeleccionado";
-            stsSeleccionado.RectColor = Color.DeepSkyBlue;
-            stsSeleccionado.ShowTimeDate = false;
-            stsSeleccionado.Size = new Size(576, 23);
-            stsSeleccionado.TabIndex = 24;
-            stsSeleccionado.Text = "Seleccionado:";
-            stsSeleccionado.TextColor = Color.White;
-            stsSeleccionado.TimeColor = Color.White;
-            stsSeleccionado.TimeFormat = "dd.MM.yyyy - HH:mm:ss";
-            // 
             // lblDate
             // 
             lblDate.BackColor = Color.Transparent;
@@ -216,13 +157,27 @@
             lblDate.TabIndex = 25;
             lblDate.Text = "Fecha:";
             // 
+            // stsSeleccionado
+            // 
+            stsSeleccionado.AutoSize = false;
+            stsSeleccionado.BackColor = Color.FromArgb(60, 63, 65);
+            stsSeleccionado.ForeColor = Color.FromArgb(220, 220, 220);
+            stsSeleccionado.ImageScalingSize = new Size(20, 20);
+            stsSeleccionado.Location = new Point(0, 429);
+            stsSeleccionado.Name = "stsSeleccionado";
+            stsSeleccionado.Padding = new Padding(0, 5, 0, 3);
+            stsSeleccionado.Size = new Size(576, 30);
+            stsSeleccionado.SizingGrip = false;
+            stsSeleccionado.TabIndex = 26;
+            stsSeleccionado.Text = "crownStatusStrip1";
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(10F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(576, 459);
-            Controls.Add(lblDate);
             Controls.Add(stsSeleccionado);
+            Controls.Add(lblDate);
             Controls.Add(dgvTemp);
             Controls.Add(lblTemperaturas);
             Controls.Add(trvProvincias);
@@ -233,6 +188,7 @@
             Name = "frmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Metereología";
+            Load += frmMain_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTemp).EndInit();
             ResumeLayout(false);
         }
@@ -246,7 +202,7 @@
         private ReaLTaiizor.Controls.PoisonDataGridView dgvTemp;
         private DataGridViewTextBoxColumn minima;
         private DataGridViewTextBoxColumn maxima;
-        private ReaLTaiizor.Controls.ForeverStatusBar stsSeleccionado;
         private ReaLTaiizor.Controls.FoxLabel lblDate;
+        private ReaLTaiizor.Controls.CrownStatusStrip stsSeleccionado;
     }
 }
