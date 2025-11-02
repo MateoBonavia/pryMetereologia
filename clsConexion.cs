@@ -32,7 +32,7 @@ namespace pryMetereologia
 
                 dbConnection.Open();
 
-                MessageBox.Show("Conectado a " + dbName);
+                //MessageBox.Show("Conectado a " + dbName);
             }
             catch (Exception ex)
             {
